@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Lunch Fury - Game Project</title>
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <style>
+    /* ══════════════════════════════════════════════════════════
+       PROJECT PAGE TEMPLATE — consistent structure for all games
+       Sections: Back(top) → Title → Quick Facts → Video →
+       Actions (Download/GitHub) → Overview → Tools Used →
+       Technical Details → Game Features (repeatable) → Gallery →
+       Back(bottom)
+       ══════════════════════════════════════════════════════════ */
+
+    /* ── Back button (top) ── */
+    .back-btn-top {
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+
+    .back-btn {
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ── Quick Facts strip ── */
+    .quick-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1rem;
+      justify-content: center;
+      margin: 1.25rem 0 2rem;
+    }
+
+    .quick-facts .fact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.8rem;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .quick-facts .fact-pill strong {
+      color: rgba(255, 255, 255, 0.6);
+      font-weight: 500;
+    }
+
+    /* ── Video ── */
+    .project-video iframe {
+      width: 100%;
+      height: 500px;
+      border-radius: 10px;
+    }
+
+    /* ── Action buttons row (Download + GitHub) ── */
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: flex-start;
+      margin-bottom: 3rem;
+    }
+
+    .project-actions .btn {
+      min-width: 220px;
+    }
+
+    /* ── Section headings ── */
+    .project-section-block {
+      margin-bottom: 3rem;
+    }
+
+    .project-section-block > h3 {
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    /* ── Overview / Tools / Technical Details card ──
+       The section header lives INSIDE the card as a title bar.
+       Only .info-card-body scrolls (not the whole card), so the
+       header stays visible the whole time, even while the text
+       below it is being scrolled. */
+    .info-card {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      overflow: hidden;
+
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .info-card-title {
+      margin: 0;
+      padding: 1rem 1.5rem 0.85rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .info-card-body {
+      padding: 1.25rem 1.5rem;
+
+      max-height: 160px;       /* ← ADJUST THIS to control the scrollable body's height */
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .info-card p {
+      color: #ffffff;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+      text-align: justify;
+    }
+
+    .info-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ── Tools Used tags ── */
+    .tools-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .tools-list .tool-tag {
+      padding: 0.4rem 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.85rem;
+      color: #ffffff;
+    }
+
+    /* ── Game Features (repeatable block) ── */
+    .feature-block {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .feature-block h4 {
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 1.15rem;
+      margin: 0 0 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .feature-description {
+      max-height: 160px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-right: 0.75rem;
+      padding-left: 0.1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .feature-description p {
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+      text-align: justify;
+    }
+
+    .feature-description p:last-child {
+      margin-bottom: 0;
+    }
+
+    .feature-media-group {
+      margin-top: 1.5rem;
+    }
+
+    .feature-media-group h5 {
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 1.15rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ── Gallery / Screenshot Grid ── */
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 767px) {
+      .screenshot-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .screenshot-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── Game Features / Gallery media grid — centers items regardless
+       of count (1 = centered alone, 2 = centered pair, 3 = fills row,
+       4+ = wraps to a new centered row). ── */
+    .feature-media-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+
+    .feature-media-grid .screenshot-item {
+      flex: 0 0 calc((100% - 2.5rem) / 3);
+      max-width: calc((100% - 2.5rem) / 3);
+    }
+
+    @media (max-width: 767px) {
+      .feature-media-grid .screenshot-item {
+        flex-basis: calc((100% - 1.25rem) / 2);
+        max-width: calc((100% - 1.25rem) / 2);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .feature-media-grid .screenshot-item {
+        flex-basis: 100%;
+        max-width: 100%;
+      }
+    }
+
+    .screenshot-item {
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1.5px solid #c8c8d0;
+      cursor: pointer;
+    }
+
+    .screenshot-item img,
+    .screenshot-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .screenshot-item:hover img,
+    .screenshot-item:hover video {
+      transform: scale(1.06);
+    }
+
+    /* ── Lightbox Overlay ── */
+    #lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #lightbox-overlay.active {
+      display: flex;
+    }
+
+    .lightbox-frame {
+      position: relative;
+      max-width: 72vw;
+      max-height: 80vh;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 12px 48px rgba(0,0,0,0.55);
+      background: #000;
+    }
+
+    .lightbox-frame img {
+      display: block;
+      max-width: 72vw;
+      max-height: 80vh;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+      z-index: 10;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(0,0,0,0.9);
+    }
+  </style>
+</head>
+
+<body class="portfolio-page">
+
+  <header id="header" class="header d-flex align-items-center light-background sticky-top">
+    <div class="container position-relative d-flex align-items-center justify-content-between">
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="game-projects.html">Portfolio</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <section id="project-details" class="portfolio section">
+      <div class="container" data-aos="fade-up">
+
+        <!-- ══════ BACK BUTTON (TOP) ══════ -->
+        <div class="back-btn-top" data-aos="fade-up">
+          <a href="game-projects.html" class="btn btn-primary">
+            <i class="bi bi-arrow-left"></i> Back to Game Projects
+          </a>
+        </div>
+
+        <!-- ══════ TITLE + SHORT DESCRIPTION ══════ -->
+        <div class="container section-title" data-aos="fade-up">
+          <h2>Lunch Fury</h2>
+          <p>A short stylized 3D side-scrolling beat-em-up game.</p>
+        </div>
+
+        <!-- ══════ QUICK FACTS STRIP ══════ -->
+        <div class="quick-facts" data-aos="fade-up">
+          <span class="fact-pill"><strong>Engine:</strong> Unreal Engine 5.7.4</span>
+          <span class="fact-pill"><strong>Platform:</strong> PC (Windows)</span>
+          <span class="fact-pill"><strong>Role:</strong> Solo Developer</span>
+          <span class="fact-pill"><strong>Focus:</strong> RPG, Combat &amp; Game Feel</span>
+        </div>
+
+        <!-- ══════ GAMEPLAY VIDEO ══════ -->
+        <div class="ratio ratio-16x9 mb-4" data-aos="fade-up" data-aos-delay="100">
+          <iframe
+            src="https://www.youtube.com/embed/EPLRNeHDKvA"
+            title="The Legend of Maria"
+            frameborder="0"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <!-- ══════ ACTION BUTTONS: DOWNLOAD + GITHUB ══════ -->
+        <div class="project-actions" data-aos="fade-up" data-aos-delay="150">
+          <a href="https://topzone.itch.io/lunch-fury" target="_blank" class="btn btn-primary">
+            <i class="bi bi-download"></i> Download Game
+          </a>
+        </div>
+
+        <!-- ══════ PROJECT OVERVIEW ══════ -->
+        <div class="project-section-block" data-aos="fade-up">
+          <div class="info-card">
+            <h3 class="info-card-title">Project Overview</h3>
+            <div class="info-card-body">
+
+              <p>A short medieval adventure RPG.</p>
+
+              <p>The village chief has fallen seriously ill, and the only village healer, Jolleen, who could heal him, had been abducted by a group of mutants. The worried wife sent for Maria, the legendary warrior, to rescue Jolleen from the grasp of the mutants, promising her a handsome reward.</p>
+
+              <p>Focused on setting up combat system (combo, block, special ability with cooldown, and hit reactions), heal and damae system, save and load system, as well as AI ally and enemy behavior trees and EQS.</p>
+
+              <p>The project is not intended for commercial purposes, so a lot of free assets were used. The characters werre gotten from mixamo, environment props from sketchfab, text-to-speech dialogue from Elevenlabs, and SFX from Zapsplat.</p>
+
+              <p>The game was developed solo in Unreal Engine 5.</p>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════ TOOLS USED ══════ -->
+        <div class="project-section-block" data-aos="fade-up">
+          <div class="info-card">
+            <h3 class="info-card-title">Tools</h3>
+            <div class="info-card-body">
+              <div class="quick-facts">
+                <span class="fact-pill"><strong>Engine:</strong> Unreal Engine 5.7.4 </span>
+                <span class="fact-pill"><strong>Animations:</strong>Mixamo</span>
+                <span class="fact-pill"><strong>3D Assets:</strong>Mixamo, Sketchfab</span>
+                <span class="fact-pill"><strong>Sounds and Music:</strong> Zapsplat </span>
+                <span class="fact-pill"><strong>Dialogue:</strong> Elevenlabs </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════ TECHNICAL DETAILS ══════ -->
+        <div class="project-section-block" data-aos="fade-up">
+          <div class="info-card">
+            <h3 class="info-card-title">Technical Details</h3>
+            <div class="info-card-body">
+              <div class="tools-list">
+                <span class="tool-tag">Combat System Design</span>
+                <span class="tool-tag">Hit Reaction Systems</span>
+                <span class="tool-tag">Ally and Enemy AI Behavior</span>
+                <span class="tool-tag">Combat Timing &amp; Game Feel</span>
+                <span class="tool-tag">Damage and Heal Systems</span>
+                <span class="tool-tag">Save and Load System</span>
+                <span class="tool-tag">Blueprints, Niagara, and Metasounds</span>
+                <span class="tool-tag">UE5 Gameplay Systems</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════ GAME FEATURES (repeatable block) ══════
+             Extracted from the itch.io page. GIFs/MP4 and Screenshots
+             are left as placeholders per your request — swap in your
+             real clips/images whenever you're ready. -->
+        <div class="project-section-block" data-aos="fade-up">
+
+        <!-- ══════ BACK BUTTON (BOTTOM) ══════ -->
+        <div class="text-center back-btn" data-aos="fade-up">
+          <a href="game-projects.html" class="btn btn-primary">
+            <i class="bi bi-arrow-left"></i> Back to Game Projects
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Lightbox Overlay ── -->
+  <div id="lightbox-overlay" onclick="handleOverlayClick(event)">
+    <div class="lightbox-frame" id="lightbox-frame">
+      <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close image">&times;</button>
+      <img id="lightbox-img" src="" alt="">
+      <video id="lightbox-video" controls loop style="display:none; max-width:72vw; max-height:80vh; border-radius:12px;"></video>
+    </div>
+  </div>
+
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="copyright text-center">
+        <p>© <span>Copyright</span> <strong class="px-1 sitename">Temitope Falade</strong> <span>All Rights Reserved<br></span></p>
+      </div>
+      <div class="social-links d-flex justify-content-center" data-aos="fade-up" data-aos-delay="600">
+        <a href="https://www.linkedin.com/in/temitope-falade-578107120/" target="_blank"><i class="bi bi-linkedin"></i></a>
+        <a href="https://www.instagram.com/topson_noble/" target="_blank"><i class="bi bi-instagram"></i></a>
+        <a href="https://vimeo.com/topson" target="_blank"><i class="bi bi-vimeo"></i></a>
+        <a href="https://www.facebook.com/iam.topson/" target="_blank"><i class="bi bi-facebook"></i></a>
+        <a href="https://x.com/Topson_noble" target="_blank"><i class="bi bi-twitter-x"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/vendor/aos/aos.js"></script>
+  <script src="/assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="/assets/js/main.js"></script>
+
+  <script>
+    function openLightbox(cardEl) {
+      const imgEl = cardEl.querySelector('img');
+      const videoEl = cardEl.querySelector('video');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxVideo = document.getElementById('lightbox-video');
+
+      if (videoEl) {
+        const src = videoEl.querySelector('source').src;
+        lightboxVideo.innerHTML = `<source src="${src}" type="video/mp4">`;
+        lightboxVideo.style.display = 'block';
+        lightboxImg.style.display = 'none';
+        lightboxVideo.load();
+        lightboxVideo.play();
+      } else {
+        lightboxImg.src = imgEl.src;
+        lightboxImg.alt = imgEl.alt;
+        lightboxImg.style.display = 'block';
+        lightboxVideo.style.display = 'none';
+      }
+
+      document.getElementById('lightbox-overlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      const lightboxVideo = document.getElementById('lightbox-video');
+      document.getElementById('lightbox-overlay').classList.remove('active');
+      document.getElementById('lightbox-img').src = '';
+      lightboxVideo.pause();
+      lightboxVideo.innerHTML = '';
+      document.body.style.overflow = '';
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById('lightbox-overlay')) {
+        closeLightbox();
+      }
+    }
+
+    // Close on Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+
+</body>
+</html>
